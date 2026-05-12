@@ -1,0 +1,29 @@
+// ObserverProtocolEditorLite.Target.cs
+// Lightweight editor target for rapid iteration — only core modules.
+// Use this target to validate UHT and basic compilation in ~20-30 min
+// instead of the full 60-90 min build.
+//
+// Usage:
+//   arch -x86_64 mono UBT.exe ObserverProtocolEditorLite Mac Development -project=...
+//
+// After UHT passes with Lite, switch back to the full ObserverProtocolEditor target.
+
+using UnrealBuildTool;
+using System.Collections.Generic;
+
+public class ObserverProtocolEditorLiteTarget : TargetRules
+{
+    public ObserverProtocolEditorLiteTarget(TargetInfo Target) : base(Target)
+    {
+        Type = TargetType.Editor;
+        DefaultBuildSettings = BuildSettingsVersion.V2;
+
+        // Tier 1: Only the foundational modules (zero cross-module deps)
+        ExtraModuleNames.AddRange(new string[]
+        {
+            "ObserverCore",
+            "SaveSystem",
+            "ScoringSystem"
+        });
+    }
+}

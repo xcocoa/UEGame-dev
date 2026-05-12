@@ -1,0 +1,32 @@
+// ObserverProtocolEditorMid.Target.cs
+// Mid-tier editor target — adds RunLoop and NarrativeSystem on top of Lite.
+// Validates cross-module delegate wiring without the heavy AI/Urban/Stealth modules.
+//
+// Build time estimate: ~35-45 min (vs full 60-90 min)
+//
+// Usage:
+//   arch -x86_64 mono UBT.exe ObserverProtocolEditorMid Mac Development -project=...
+//
+// Progression: Lite (3 modules) → Mid (5 modules) → Full (10 modules)
+
+using UnrealBuildTool;
+using System.Collections.Generic;
+
+public class ObserverProtocolEditorMidTarget : TargetRules
+{
+    public ObserverProtocolEditorMidTarget(TargetInfo Target) : base(Target)
+    {
+        Type = TargetType.Editor;
+        DefaultBuildSettings = BuildSettingsVersion.V2;
+
+        // Tier 2: Core + systems with simple cross-module delegates
+        ExtraModuleNames.AddRange(new string[]
+        {
+            "ObserverCore",
+            "SaveSystem",
+            "ScoringSystem",
+            "RunLoop",
+            "NarrativeSystem"
+        });
+    }
+}

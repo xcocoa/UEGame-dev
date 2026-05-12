@@ -1,0 +1,8 @@
+# Components Directory
+# S-022: UrbanEnvironment 模块组件目录占位
+#
+# 此目录将在后续 Story 中添加组件：
+#   S-023: UCoverQueryComponent (供 AI 使用的掩体查询组件)
+#   S-025: UAreaBoundaryComponent (区域边界检测组件，挂载在 AAreaTriggerActor 上)
+#
+# 当前为空，保留目录结构。
